@@ -1,29 +1,59 @@
 class Photon < Formula
   desc "Web server for static sites and reverse proxying, with HTTP/1.1, HTTP/2 and HTTP/3"
   homepage "https://photon-http.sstools.co"
-  version "0.1.0"
+  version "0.1.1"
   license "MIT"
 
   on_macos do
     depends_on macos: :sequoia
-    url "https://github.com/brennanMKE/PhotonHTTP/releases/download/0.1.0/photon-0.1.0-macos-universal.tar.gz"
-    sha256 "80bbcf3aa804e13457d13a8b9dee4b3059d47c31b53c8614c0fcf363001990a3"
+    url "https://github.com/brennanMKE/PhotonHTTP/releases/download/0.1.1/photon-0.1.1-macos-universal.tar.gz"
+    sha256 "c0aa138ed29abf1338a616fcd312dc357fc66860aa5520b9b36ab958c973cc15"
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/brennanMKE/PhotonHTTP/releases/download/0.1.0/photon-0.1.0-linux-x86_64.tar.gz"
-      sha256 "72e0d9475247d8cd8b42a85153cec49640c6a2247c6be6040ae01ad323445983"
+      url "https://github.com/brennanMKE/PhotonHTTP/releases/download/0.1.1/photon-0.1.1-linux-x86_64.tar.gz"
+      sha256 "42aec0edb5c98a0f018067ab435df4275fa52e9d7d0978e6ba7d110297d03df4"
     end
     on_arm do
-      url "https://github.com/brennanMKE/PhotonHTTP/releases/download/0.1.0/photon-0.1.0-linux-aarch64.tar.gz"
-      sha256 "2efc8f6ef1d0d5a1e5a454488c54dd7a7a91b84bc391fefd8d754ab184a2dd73"
+      url "https://github.com/brennanMKE/PhotonHTTP/releases/download/0.1.1/photon-0.1.1-linux-aarch64.tar.gz"
+      sha256 "59559af7f577e9cb4b7200fa8a7ae0983097383805d5d8944fdb990c3ced6fe7"
     end
   end
 
   def install
     bin.install "photon"
     doc.install "README.md"
+    # The config `brew services` runs (#0263). Homebrew keeps an edited one on upgrade.
+    (buildpath/"http-config.json").write <<~JSON
+      {
+        "host": "127.0.0.1",
+        "port": 8080,
+        "root": "#{var}/www/photon",
+        "statusFile": "#{var}/run/photon/status.json"
+      }
+    JSON
+    (etc/"photon").install "http-config.json"
+    (var/"log").mkpath
+    site = var/"www/photon"
+    unless site.exist?
+      site.mkpath
+      (site/"index.html").write "<!DOCTYPE html>\n<title>photon</title>\n<h1>photon is running</h1>\n"
+    end
+  end
+
+  service do
+    run [opt_bin/"photon", "--config", etc/"photon/http-config.json"]
+    keep_alive successful_exit: false
+    log_path var/"log/photon.log"
+    error_log_path var/"log/photon.log"
+  end
+
+  def caveats
+    <<~EOS
+      `brew services start photon` serves #{var}/www/photon on http://127.0.0.1:8080
+      with the config #{etc}/photon/http-config.json
+    EOS
   end
 
   test do
