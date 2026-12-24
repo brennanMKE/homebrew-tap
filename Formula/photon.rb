@@ -1,23 +1,23 @@
 class Photon < Formula
   desc "Web server for static sites and reverse proxying, with HTTP/1.1, HTTP/2 and HTTP/3"
   homepage "https://photon-http.sstools.co"
-  version "0.1.1"
+  version "0.1.2"
   license "MIT"
 
   on_macos do
     depends_on macos: :sequoia
-    url "https://github.com/brennanMKE/PhotonHTTP/releases/download/0.1.1/photon-0.1.1-macos-universal.tar.gz"
-    sha256 "c0aa138ed29abf1338a616fcd312dc357fc66860aa5520b9b36ab958c973cc15"
+    url "https://github.com/brennanMKE/PhotonHTTP/releases/download/0.1.2/photon-0.1.2-macos-universal.tar.gz"
+    sha256 "80bae385de37fb5a1e0bbd36dab9b35b290a0702293c0baa0f921411882750b4"
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/brennanMKE/PhotonHTTP/releases/download/0.1.1/photon-0.1.1-linux-x86_64.tar.gz"
-      sha256 "42aec0edb5c98a0f018067ab435df4275fa52e9d7d0978e6ba7d110297d03df4"
+      url "https://github.com/brennanMKE/PhotonHTTP/releases/download/0.1.2/photon-0.1.2-linux-x86_64.tar.gz"
+      sha256 "c3584382f0bfebfd464f9d35eea234bcbfa7710c15d41166f8721e17d1184b99"
     end
     on_arm do
-      url "https://github.com/brennanMKE/PhotonHTTP/releases/download/0.1.1/photon-0.1.1-linux-aarch64.tar.gz"
-      sha256 "59559af7f577e9cb4b7200fa8a7ae0983097383805d5d8944fdb990c3ced6fe7"
+      url "https://github.com/brennanMKE/PhotonHTTP/releases/download/0.1.2/photon-0.1.2-linux-aarch64.tar.gz"
+      sha256 "0a2707c7469b501a49846904315afcf1a479602218427156cb3ae02e493cc05b"
     end
   end
 
