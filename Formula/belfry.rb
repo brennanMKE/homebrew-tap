@@ -1,8 +1,8 @@
 class Belfry < Formula
   desc "Command-line client for Belfry terminal servers"
   homepage "https://belfry.sstools.co"
-  url "https://belfry.sstools.co/downloads/belfry-cli-0.4.1.zip"
-  sha256 "3a82a05b4ad0913d244ad2c00c63b93ace66a10dff6be189a678b33b2ddcc5d7"
+  url "https://belfry.sstools.co/downloads/belfry-cli-0.4.2.zip"
+  sha256 "43e3b33707658d66c9199c5ad466e6d847cbaeb1e600f463ecedfdd557b7bff2"
 
   livecheck do
     url "https://belfry.sstools.co/downloads/belfry-cli.json"
